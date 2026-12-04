@@ -95,7 +95,6 @@ function soon_badge($count, $line, $type)
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
         integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="<?php echo auto_version('/assets/css/styles2.css');?>" type="text/css">
     <link rel="stylesheet" href="<?php echo auto_version('/assets/css/catalog.css');?>" type="text/css">
 
@@ -411,131 +410,68 @@ function soon_badge($count, $line, $type)
                 details.
             </p>
 
-            <div id="map"></div>
+            <div id="marketMap" class="map-wrap" role="group" aria-label="Market range map">
+                <img class="map-bg" src="/assets/img/world-dots.svg" width="201" height="97" alt="World map of our market locations" loading="lazy">
+            </div>
             <ul id="marketList" class="market-list"></ul>
         </div>
     </section>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // Inisialisasi peta
-        var map = L.map('map', {
-            scrollWheelZoom: false,
-            dragging: !L.Browser.mobile,
-            minZoom: 1,
-            maxBounds: [[-85.0511, -180], [85.0511, 180]],
-            maxBoundsViscosity: 1.0
-        }).setView([0, 0], 1);
-        map.on('click', function () { map.scrollWheelZoom.enable(); });
-        map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
-
-        // Tambahkan tile layer dari OpenStreetMap
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            noWrap: true,
-            bounds: [[-85.0511, -180], [85.0511, 180]],
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
-
-        // Tambahkan marker untuk berbagai lokasi pasar
-        var locations = [{
-                name: "Luanda, Angola",
-                lat: -8.839988,
-                lon: 13.289437
-            },
-            {
-                name: "Banjul, Gambia",
-                lat: 13.454876,
-                lon: -16.579032
-            },
-            {
-                name: "Djibouti, Djibouti",
-                lat: 11.825138,
-                lon: 42.590275
-            },
-            {
-                name: "Tema, Ghana",
-                lat: 5.669850,
-                lon: -0.017391
-            },
-            {
-                name: "Bata, Equatorial Guinea",
-                lat: 1.863907,
-                lon: 9.765822
-            },
-            {
-                name: "Malabo, Equatorial Guinea",
-                lat: 3.750712,
-                lon: 8.783216
-            },
-            {
-                name: "Port Sudan, Sudan",
-                lat: 19.617450,
-                lon: 37.216440
-            },
-            {
-                name: " Pointe Noire, Republic of the Congo",
-                lat: -4.769161,
-                lon: 11.866158
-            },
-            {
-                name: "Ouagadougou, Burkina Faso",
-                lat: 12.364001,
-                lon: -1.538756
-            },
-            {
-                name: "Conakry, Guinea",
-                lat: 9.641185,
-                lon: -13.578401
-            },
-            {
-                name: "Monrovia, Liberia",
-                lat: 6.300774,
-                lon: -10.797133
-            },
-            {
-                name: "Lome, Togo",
-                lat: 6.131944,
-                lon: 1.222778
-            },
-            {
-                name: "Dodoma, Tanzania",
-                lat: -6.1630,
-                lon: 35.7516
-            },
-            {
-                name: "Zanzibar City, Tanzania",
-                lat: -6.1659,
-                lon: 39.2026
-            },
-            {
-                name: "Kabul, Afghanistan",
-                lat: 34.5553,
-                lon: 69.2075
-            }
+        // Peta dunia titik (gambar SVG) + penanda yang ditempel dengan posisi persen.
+        // Peta berproyeksi equirectangular: x = 89.9 + 0.682 * bujur, y = 56.2 - 0.683 * lintang (satuan viewBox 201 x 97).
+        var locations = [
+            { name: "Luanda, Angola", lat: -8.839988, lon: 13.289437 },
+            { name: "Banjul, Gambia", lat: 13.454876, lon: -16.579032 },
+            { name: "Djibouti, Djibouti", lat: 11.825138, lon: 42.590275 },
+            { name: "Tema, Ghana", lat: 5.669850, lon: -0.017391 },
+            { name: "Bata, Equatorial Guinea", lat: 1.863907, lon: 9.765822 },
+            { name: "Malabo, Equatorial Guinea", lat: 3.750712, lon: 8.783216 },
+            { name: "Port Sudan, Sudan", lat: 19.617450, lon: 37.216440 },
+            { name: "Pointe Noire, Republic of the Congo", lat: -4.769161, lon: 11.866158 },
+            { name: "Ouagadougou, Burkina Faso", lat: 12.364001, lon: -1.538756 },
+            { name: "Conakry, Guinea", lat: 9.641185, lon: -13.578401 },
+            { name: "Monrovia, Liberia", lat: 6.300774, lon: -10.797133 },
+            { name: "Lome, Togo", lat: 6.131944, lon: 1.222778 },
+            { name: "Dodoma, Tanzania", lat: -6.1630, lon: 35.7516 },
+            { name: "Zanzibar City, Tanzania", lat: -6.1659, lon: 39.2026 },
+            { name: "Kabul, Afghanistan", lat: 34.5553, lon: 69.2075 }
         ];
-        const fontAwesomeIcon = L.divIcon({
-            html: '<i class="fa-solid fa-location-dot" style="color:#039d6a; font-size:1.2rem;"></i>',
-            iconSize: [20, 20],
-
-            className: 'myDivIcon'
-        })
-        var listEl = document.getElementById('marketList');
-        if (listEl) {
-            listEl.textContent = '';
+        (function () {
+            var wrap = document.getElementById('marketMap');
+            var listEl = document.getElementById('marketList');
+            if (listEl) {
+                listEl.textContent = '';
+                locations.forEach(function (l) {
+                    var li = document.createElement('li');
+                    li.textContent = l.name.trim();
+                    listEl.appendChild(li);
+                });
+            }
+            if (!wrap) { return; }
             locations.forEach(function (l) {
-                var li = document.createElement('li');
-                li.textContent = l.name.trim();
-                listEl.appendChild(li);
+                var name = l.name.trim();
+                var pin = document.createElement('button');
+                pin.type = 'button';
+                pin.className = 'map-pin';
+                pin.style.left = ((89.9 + 0.682 * l.lon) / 201 * 100).toFixed(2) + '%';
+                pin.style.top = ((56.2 - 0.683 * l.lat) / 97 * 100).toFixed(2) + '%';
+                pin.setAttribute('aria-label', name);
+                var tip = document.createElement('span');
+                tip.className = 'map-tip';
+                tip.setAttribute('aria-hidden', 'true');
+                var icon = document.createElement('img');
+                icon.src = '/assets/img/mjs-drop.png';
+                icon.alt = '';
+                icon.width = 22;
+                icon.height = 30;
+                var label = document.createElement('span');
+                label.textContent = name;
+                tip.append(icon, label);
+                pin.appendChild(tip);
+                wrap.appendChild(pin);
             });
-        }
-        locations.forEach(function (location) {
-            var marker = L.marker([location.lat, location.lon], {
-                icon: fontAwesomeIcon
-            }).addTo(map);
-
-            var label = '<div class="info-box"><strong>' + location.name.trim() + '</strong></div>';
-            marker.bindTooltip(location.name.trim()).bindPopup(label);
-        });
+        })();
     </script>
 
 
@@ -591,8 +527,7 @@ function soon_badge($count, $line, $type)
                                 </label>
                             </div> -->
                         <div id="formStatus" class="mb-3" role="status" aria-live="polite"></div>
-                        <button type="submit" class="btn w-100 btn-brand">Send
-                            message</button>
+                        <button type="submit" class="btn w-100 btn-brand"><i class="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>Send message</button>
                     </form>
                 </div>
 
@@ -643,6 +578,7 @@ function soon_badge($count, $line, $type)
         <div class="row">
 
             <p>&copy; <?php echo date('Y'); ?> Multitama Jaya Sentosa. All rights reserved</p>
+            <p class="small text-muted mb-0">Map: &copy; Alex Domaina, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
 
         </div>
 

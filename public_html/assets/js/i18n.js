@@ -4,7 +4,12 @@
 (function () {
   'use strict';
 
-  var D = {
+  /* ===== DATA BAHASA =====
+     Untuk menambah bahasa: salin seluruh blok `id: { ... }` di bawah, ganti kuncinya (mis. `zh`),
+     lalu terjemahkan isinya. Panduan lengkap: docs/BAHASA.md */
+  var LANGS = {};
+  LANGS.id = {};
+  LANGS.id.dict = {
     /* Navigasi */
     'About Us': 'Tentang Kami', 'About US': 'Tentang Kami', 'Products': 'Produk', 'Market Range': 'Jangkauan Pasar',
     'Contact Us': 'Hubungi Kami', 'All products': 'Semua produk', 'All': 'Semua', 'Home': 'Beranda',
@@ -70,23 +75,31 @@
     /* Footer */
     'Address': 'Alamat', 'Phone': 'Telepon', 'Brochure': 'Brosur',
     'Download company brochure (PDF)': 'Unduh brosur perusahaan (PDF)', 'View company brochure (PDF)': 'Lihat brosur perusahaan (PDF)',
-    'Open in Google Maps': 'Buka di Google Maps'
+    'Open in Google Maps': 'Buka di Google Maps',
+    'Market range map': 'Peta jangkauan pasar', 'World map of our market locations': 'Peta dunia lokasi pasar kami',
+    'Map: © Alex Domaina,': 'Peta: © Alex Domaina,'
   };
 
   /* Paragraf dengan markup (HTML tepercaya, ditulis oleh pemilik situs) */
-  var H = {
+  LANGS.id.html = {
     about: 'PT MULTITAMA JAYA SENTOSA didirikan pada tahun 2023 dan berkantor pusat di Medan, Sumatera Utara, Indonesia. ' +
       'Kami merupakan produsen soap noodle (bahan baku sabun) dan sabun batangan di Indonesia. Tujuan utama kami adalah memenuhi ' +
       'permintaan pelanggan akan produk sabun baik berupa soap noodle maupun sabun batangan dengan menawarkan kualitas unggul pada harga ' +
       'yang kompetitif, sehingga produk kami tetap mampu bersaing di pasar global. Kami berkomitmen memberikan kepuasan melalui kualitas ' +
       'layanan, dengan tujuan membangun hubungan bisnis jangka panjang.'
   };
-  H.about = H.about.replace('PT MULTITAMA JAYA SENTOSA', '<span class="fw-bold">PT MULTITAMA JAYA SENTOSA</span>');
+  LANGS.id.html.about = LANGS.id.html.about.replace('PT MULTITAMA JAYA SENTOSA', '<span class="fw-bold">PT MULTITAMA JAYA SENTOSA</span>');
+  /* Label baris spesifikasi produk "Color : Brown" */
+  LANGS.id.labels = { Color: 'Warna', Packing: 'Kemasan', Loadability: 'Daya muat', Size: 'Ukuran' };
+  /* Judul tab (hanya beranda) dan baris hak cipta ({y} = tahun) */
+  LANGS.id.title = 'Produsen Soap Noodles di Indonesia | Multitama Jaya Sentosa';
+  LANGS.id.copy = '© {y} Multitama Jaya Sentosa. Hak cipta dilindungi.';
+  /* Katalog PDF bahasa ini. Jika dihapus, tombol memakai katalog Inggris */
+  LANGS.id.brochure = '/assets/files/mjs-brochure-id.pdf';
+  LANGS.id.brochureName = 'MJS-Katalog-Produk-ID.pdf';
 
-  var LABELS = { Color: 'Warna', Packing: 'Kemasan', Loadability: 'Daya muat', Size: 'Ukuran' };
-  var TITLE_ID = 'Produsen Soap Noodles di Indonesia | Multitama Jaya Sentosa';
-  var BROCHURE = { en: '/assets/files/mjs-brochure.pdf', id: '/assets/files/mjs-brochure-id.pdf' };
-  var BROCHURE_NAME = { en: 'MJS-Product-Catalog-EN.pdf', id: 'MJS-Katalog-Produk-ID.pdf' };
+  var EN_BROCHURE = '/assets/files/mjs-brochure.pdf';
+  var EN_BROCHURE_NAME = 'MJS-Product-Catalog-EN.pdf';
   var KEY = 'mjs-lang';
   var ATTRS = ['alt', 'placeholder', 'aria-label', 'title'];
   var lang = 'en';
@@ -98,17 +111,22 @@
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
 
   function translate(s) {
+    var L = LANGS[lang];
+    if (!L) { return null; }
+    var D = L.dict;
     var n = norm(s);
     if (!n) { return null; }
     if (D.hasOwnProperty(n)) { return D[n]; }
     var m = n.match(/^(Color|Packing|Loadability|Size)\s*:\s*(.*)$/);
-    if (m) { var v = norm(m[2]); return LABELS[m[1]] + ' : ' + (D.hasOwnProperty(v) ? D[v] : v); }
-    m = n.match(/^©\s*(\d{4}) Multitama Jaya Sentosa\. All rights reserved$/);
-    if (m) { return '© ' + m[1] + ' Multitama Jaya Sentosa. Hak cipta dilindungi.'; }
-    if (n.indexOf(' › ') > -1) {
-      var parts = n.split(' › '), out = [], ok = true;
-      parts.forEach(function (p) { if (D.hasOwnProperty(p)) { out.push(D[p]); } else { out.push(p); } });
-      return ok ? out.join(' › ') : null;
+    if (m && L.labels) { var v = norm(m[2]); return L.labels[m[1]] + ' : ' + (D.hasOwnProperty(v) ? D[v] : v); }
+    m = n.match(/^\u00a9\s*(\d{4}) Multitama Jaya Sentosa\. All rights reserved$/);
+    if (m && L.copy) { return L.copy.replace('{y}', m[1]); }
+    m = n.match(/^:\s*(.+)$/);                      /* teks setelah ikon, mis. ": Download company brochure (PDF)" */
+    if (m && D.hasOwnProperty(m[1])) { return ': ' + D[m[1]]; }
+    if (n.indexOf(' \u203a ') > -1) {
+      var out = [];
+      n.split(' \u203a ').forEach(function (p) { out.push(D.hasOwnProperty(p) ? D[p] : p); });
+      return out.join(' \u203a ');
     }
     var sentences = n.replace(/([.!?])\s+/g, '$1\u0001').split('\u0001');
     if (sentences.length > 1) {
@@ -126,7 +144,7 @@
   function applyText(node) {
     var parent = node.parentNode;
     if (skip(parent) || (parent.closest && parent.closest('[data-i18n-html]'))) { return; }
-    if (lang === 'id') {
+    if (LANGS[lang]) {
       var base = originalText.has(node) ? originalText.get(node) : node.nodeValue;
       var t = translate(base);
       if (t !== null) {
@@ -145,7 +163,7 @@
     ATTRS.forEach(function (a) {
       if (!el.hasAttribute(a)) { return; }
       var store = originalAttr.get(el) || {};
-      if (lang === 'id') {
+      if (LANGS[lang]) {
         var base = a in store ? store[a] : el.getAttribute(a);
         var t = translate(base);
         if (t !== null) { store[a] = base; originalAttr.set(el, store); el.setAttribute(a, t); }
@@ -157,10 +175,10 @@
 
   function applyHtml(el) {
     var key = el.getAttribute('data-i18n-html');
-    if (!H[key]) { return; }
-    if (lang === 'id') {
+    var L = LANGS[lang];
+    if (L && L.html && L.html[key]) {
       if (!originalHtml.has(el)) { originalHtml.set(el, el.innerHTML); }
-      el.innerHTML = H[key];
+      el.innerHTML = L.html[key];
     } else if (originalHtml.has(el)) {
       el.innerHTML = originalHtml.get(el);
       originalHtml.delete(el);
@@ -182,17 +200,18 @@
 
   function setLinks() {
     document.querySelectorAll('a[data-brochure]').forEach(function (a) {
-      a.setAttribute('href', BROCHURE[lang]);
-      if (a.hasAttribute('download')) { a.setAttribute('download', BROCHURE_NAME[lang]); }
+      var L = LANGS[lang];
+      a.setAttribute('href', (L && L.brochure) || EN_BROCHURE);
+      if (a.hasAttribute('download')) { a.setAttribute('download', (L && L.brochureName) || EN_BROCHURE_NAME); }
     });
   }
 
   function setLang(next, save) {
-    lang = next === 'id' ? 'id' : 'en';
+    lang = LANGS[next] ? next : 'en';
     document.documentElement.setAttribute('lang', lang);
     walk(document.body);
     setLinks();
-    document.title = lang === 'id' && document.body.hasAttribute('data-i18n-home') ? TITLE_ID : originalTitle;
+    document.title = LANGS[lang] && LANGS[lang].title && document.body.hasAttribute('data-i18n-home') ? LANGS[lang].title : originalTitle;
     document.querySelectorAll('[data-lang]').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('active', on);
@@ -202,7 +221,7 @@
   }
 
   var observer = new MutationObserver(function (list) {
-    if (lang !== 'id') { return; }
+    if (!LANGS[lang]) { return; }
     list.forEach(function (m) {
       m.addedNodes.forEach(function (n) { walk(n); });
       if (m.type === 'childList' && m.target && m.addedNodes.length === 0) { return; }
@@ -219,8 +238,8 @@
       if (b) { e.preventDefault(); setLang(b.getAttribute('data-lang'), true); }
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    var start = (q === 'id' || q === 'en') ? q : saved;
-    if (start === 'id') { setLang('id', q === 'id'); } else { setLang('en', false); }
+    var start = (q && (q === 'en' || LANGS[q])) ? q : saved;
+    if (start && LANGS[start]) { setLang(start, q === start); } else { setLang('en', false); }
   }
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }

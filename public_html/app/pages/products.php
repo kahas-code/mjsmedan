@@ -33,7 +33,7 @@ flash_show();
       <option value="published"<?= $f['status'] === 'published' ? ' selected' : '' ?>>Published</option>
       <option value="draft"<?= $f['status'] === 'draft' ? ' selected' : '' ?>>Draft</option>
     </select></div>
-    <div class="col-md-3 d-flex gap-2"><button class="btn btn-outline-secondary flex-grow-1" type="submit">Filter</button><?php if ($qs): ?><a class="btn btn-outline-danger text-nowrap" href="<?= e(url('products')) ?>">Reset filter</a><?php endif; ?></div>
+    <div class="col-md-3 d-flex gap-2"><button class="btn btn-outline-secondary flex-grow-1" type="submit" title="Filter" aria-label="Filter"><i class="fa-solid fa-filter" aria-hidden="true"></i></button><?php if ($qs): ?><a class="btn btn-outline-danger" href="<?= e(url('products')) ?>" title="Reset filter" aria-label="Reset filter"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i></a><?php endif; ?></div>
   </form>
 
   <div class="card"><div class="table-responsive">
