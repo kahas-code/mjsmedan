@@ -101,7 +101,7 @@ function soon_badge($count, $line, $type)
 
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-root-margin="-80px 0px -60%" data-bs-smooth-scroll="true" tabindex="0">
+<body data-i18n-home data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-root-margin="-80px 0px -60%" data-bs-smooth-scroll="true" tabindex="0">
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
@@ -119,8 +119,8 @@ function soon_badge($count, $line, $type)
                             data-bs-toggle="dropdown" aria-expanded="false">Products</a>
                         <ul class="dropdown-menu" aria-labelledby="productMenu">
                             <li><a class="dropdown-item" href="/products" data-line="all" data-type="">All products</a></li>
-                            <li><a class="dropdown-item" href="/assets/files/mjs-brochure.pdf" download="MJS-Product-Catalog.pdf"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Download catalog (PDF)</a></li>
-                            <li><a class="dropdown-item" href="/assets/files/mjs-brochure.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-eye text-success me-1" aria-hidden="true"></i>View catalog (PDF)</a></li>
+                            <li><a class="dropdown-item" data-brochure href="/assets/files/mjs-brochure.pdf" download="MJS-Product-Catalog-EN.pdf"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Download catalog (PDF)</a></li>
+                            <li><a class="dropdown-item" data-brochure href="/assets/files/mjs-brochure.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-eye text-success me-1" aria-hidden="true"></i>View catalog (PDF)</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><h6 class="dropdown-header">Translucent Soap</h6></li>
                             <li><a class="dropdown-item" href="/products/translucent-soap-noodles" data-line="translucent-soap" data-type="noodles">Soap Noodles<?= soon_badge($productCount, 'translucent-soap', 'noodles') ?></a></li>
@@ -133,6 +133,10 @@ function soon_badge($count, $line, $type)
                     </li>
                     <li class="nav-item"><a class="nav-link" href="#market">Market Range</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contactUs">Contact Us</a></li>
+                    <li class="nav-item lang-switch" role="group" aria-label="Language">
+                        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+                    </li>
                 </ul>
             </div>
             <a id="navbarBrand" class="navbar-brand" href="#"><img src="/assets/img/logo-mjs.png" alt="Multitama Jaya Sentosa logo" /></a>
@@ -198,8 +202,9 @@ function soon_badge($count, $line, $type)
                     <img src="/assets/img/pabrik4.jpg" alt="industry" style="max-width: 100%; object-fit: cover; ">
                 </div>
                 <div class="col-md-6 col-xl-6 mt-3 mb-5 text-justify">
-                    <p class="text-justify"> <span class="fw-bold"> PT MULTITAMA JAYA SENTOSA</span> was founded in 2023 and is headquartered in Medan, North Sumatera, Indonesia.
-                    We are a manufacturer of soap noodles and soap bars in Indonesia. Our primary goal is to meet customer demand for soap products - such as soap noodles (soap raw materials) and soap bars - by offering superior quality at competitive prices, thereby ensuring our products remain competitive in the global market. Satisfaction through the quality of our services, with the aim of building long-term business relationships.  
+                    <p class="text-justify" data-i18n-html="about"> <span class="fw-bold">PT MULTITAMA JAYA SENTOSA</span> was founded in 2023 and is headquartered in Medan, North Sumatera, Indonesia.
+                    We are a manufacturer of soap noodles and soap bars in Indonesia. Our primary goal is to meet customer demand for soap products - such as soap noodles (soap raw materials) and soap bars - by offering superior quality at competitive prices, thereby ensuring our products remain competitive in the global market.
+                    We are committed to customer satisfaction through the quality of our services, with the aim of building long-term business relationships.
                     </p>
                     <div class="vm-card"><h3>Vision</h3>
                     <p class="text-justify">
@@ -239,10 +244,10 @@ function soon_badge($count, $line, $type)
             <h2 class="h1"> Products</h2>
             <hr>
             <p class="mb-4">
-                <a class="btn btn-success" href="/assets/files/mjs-brochure.pdf" download="MJS-Product-Catalog.pdf">
-                    <i class="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>Download Product Catalog (PDF, 2.9 MB)
+                <a class="btn btn-success" data-brochure href="/assets/files/mjs-brochure.pdf" download="MJS-Product-Catalog-EN.pdf">
+                    <i class="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>Download Product Catalog (PDF)
                 </a>
-                <a class="btn btn-outline-success ms-1" href="/assets/files/mjs-brochure.pdf" target="_blank" rel="noopener">
+                <a class="btn btn-outline-success ms-1" data-brochure href="/assets/files/mjs-brochure.pdf" target="_blank" rel="noopener">
                     <i class="fa-solid fa-eye me-2" aria-hidden="true"></i>View
                 </a>
             </p>
@@ -606,10 +611,13 @@ function soon_badge($count, $line, $type)
 
             </div>
             <div class="col-md-6">
-                <span>Address <i class="fa-solid fa-map-location-dot text-success"></i> : Jl. Raya
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=PT+Multitama+Jaya+Sentosa%2C+Jl.+Raya+Hamparan+Perak%2C+Dusun+I+Pauh+No.+99%2C+Hamparan+Perak%2C+Deli+Serdang%2C+Sumatera+Utara+20374"
+                   target="_blank" rel="noopener" title="Open in Google Maps">
+                    <span>Address <i class="fa-solid fa-map-location-dot text-success"></i> : Jl. Raya
                     Hamparan Perak, Dusun I Pauh
                     No. 99, Hamparan Perak, Deli Serdang,
-                    Sumatera Utara, 20374 – Indonesia</span> <br>
+                    Sumatera Utara, 20374 – Indonesia</span>
+                </a> <br>
                 <a href="tel:+626144037020">
                     <span>Phone <i class="fa-solid fa-phone text-dark"></i> : +62 61
                         44037020</span><br>
@@ -623,10 +631,10 @@ function soon_badge($count, $line, $type)
                     <span>Email <i class="fa-solid fa-envelope text-warning"></i>
                         :168multi@gmail.com</span><br>
                 </a>
-                <a href="/assets/files/mjs-brochure.pdf" download="MJS-Product-Catalog.pdf">
+                <a data-brochure href="/assets/files/mjs-brochure.pdf" download="MJS-Product-Catalog-EN.pdf">
                     <span>Brochure <i class="fa-solid fa-file-pdf text-danger"></i> : Download company brochure (PDF)</span><br>
                 </a>
-                <a href="/assets/files/mjs-brochure.pdf" target="_blank" rel="noopener">
+                <a data-brochure href="/assets/files/mjs-brochure.pdf" target="_blank" rel="noopener">
                     <span>Brochure <i class="fa-solid fa-eye text-success"></i> : View company brochure (PDF)</span><br>
                 </a>
             </div>
@@ -644,6 +652,7 @@ function soon_badge($count, $line, $type)
     <script src="https://code.jquery.com/jquery-3.7.1.js"
         integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/i18n.js?v=<?php echo (int)@filemtime($_SERVER['DOCUMENT_ROOT'] . '/assets/js/i18n.js'); ?>"></script>
     <script>
         var contactForm = document.forms["contactForm"];
         contactForm.addEventListener('submit', function (e) {

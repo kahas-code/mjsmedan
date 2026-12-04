@@ -1,0 +1,8 @@
+# ===== TAMBAHKAN di AKHIR public_html/.htaccess (setelah aturan yang sudah ada). Hanya berlaku untuk mjsmedan.com =====
+RewriteCond %{HTTP_HOST} ^(www\.)?mjsmedan\.com$ [NC]
+RewriteRule ^contact/?$ send_mail.php [L]
+
+RewriteCond %{HTTP_HOST} ^(www\.)?mjsmedan\.com$ [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(products|product|sitemap\.xml)(/.*)?$ site.php [L]

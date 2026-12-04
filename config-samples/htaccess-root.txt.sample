@@ -1,0 +1,13 @@
+RewriteEngine on
+RewriteRule ^(.*)\.[\d]{10}\.(css|js)$ $1.$2 [L]
+
+# Blokir akses web ke berkas dotfile (kecuali .well-known untuk SSL), tanpa mengganggu pemantauan log lewat cPanel
+RewriteRule "(^|/)\.(?!well-known/)" - [F]
+
+# Blokir berkas log, cadangan, dan berkas sensitif
+<FilesMatch "^(error_log|.*\.(log|sql|bak|zip|env))$">
+  Require all denied
+</FilesMatch>
+
+# Matikan daftar isi folder
+Options -Indexes

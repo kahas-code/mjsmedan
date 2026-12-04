@@ -1,0 +1,19 @@
+# ===== Router dashboard: TAMBAHKAN di AKHIR .htaccess yang sudah ada di folder dashboard (jangan hapus pembatasan Anda) =====
+Options -Indexes
+
+<FilesMatch "^(error_log|.*\.(log|sql|bak|zip|env))$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Berkas .php selain index.php tidak boleh dijalankan langsung -> diarahkan ke router (hasilnya 404)
+RewriteCond %{REQUEST_URI} !^/index\.php$
+RewriteRule \.php$ index.php [L]
+
+# Berkas statis yang benar-benar ada (assets/...) dilayani langsung
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Selain itu semuanya ke router
+RewriteRule ^ index.php [L]

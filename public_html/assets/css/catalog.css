@@ -23,3 +23,13 @@
 @media (max-width: 767.98px) {
   .hero .carousel-item img { height: auto; min-height: 0; object-fit: contain; }
 }
+
+/* Tahap 7j: toggle bahasa EN / ID */
+.lang-switch { display: flex; align-items: center; gap: 0; margin-left: .5rem; }
+.lang-btn { border: 1px solid #039d6a; background: #fff; color: #039d6a; font-weight: 600; font-size: .85rem; line-height: 1; padding: .4rem .65rem; cursor: pointer; }
+.lang-btn:first-child { border-radius: 999px 0 0 999px; }
+.lang-btn:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+.lang-btn.active { background: #039d6a; color: #fff; }
+.lang-btn:focus-visible { outline: 2px solid #039d6a; outline-offset: 2px; }
+@media (max-width: 991.98px) { .lang-switch { margin: .5rem 0 .25rem; } }
+footer a:has(.fa-map-location-dot):hover span { text-decoration: underline; }

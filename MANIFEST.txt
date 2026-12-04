@@ -1,4 +1,0 @@
-Tahap 7g (sudah mencakup 7e dan 7f). Ekstrak ke public_html/
-index.php, assets/css/catalog.css, assets/files/mjs-brochure.pdf
-app/layout.php, app/pages/{products,login,reset,product_form,product_delete}.php
-dashboard.mjsmedan.com/assets/js/login.js

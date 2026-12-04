@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>500 Internal Server Error | Multitama Jaya Sentosa</title>
+<style>
+  :root { --green:#039d6a; --green-dark:#027a52; --ink:#1f2a26; --muted:#5b6b64; --bg:#f4faf7; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem;
+         background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.6; }
+  .card { width:100%; max-width:520px; background:#fff; border-radius:16px; padding:2.5rem 2rem; text-align:center;
+          box-shadow:0 8px 30px rgba(3,157,106,.12); border-top:5px solid var(--green); }
+  .logo { max-width:150px; height:auto; margin-bottom:1.25rem; }
+  .code { font-family:"Playfair Display",Georgia,"Times New Roman",serif; font-size:4.5rem; font-weight:700; line-height:1; color:var(--green); margin:0; }
+  h1 { font-family:"Playfair Display",Georgia,serif; font-size:1.5rem; margin:.5rem 0 .75rem; color:var(--green-dark); }
+  p { margin:0 0 1.5rem; color:var(--muted); }
+  .actions { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
+  a.btn { display:inline-block; padding:.7rem 1.4rem; border-radius:8px; text-decoration:none; font-weight:600; border:2px solid var(--green-dark); }
+  a.primary { background:var(--green-dark); color:#fff; }
+  a.primary:hover, a.primary:focus-visible { background:#025f40; border-color:#025f40; }
+  a.ghost { background:#fff; color:var(--green-dark); }
+  a.ghost:hover, a.ghost:focus-visible { background:var(--bg); }
+  .foot { margin-top:1.75rem; font-size:.85rem; color:var(--muted); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/assets/img/logo-mjs.png" alt="PT Multitama Jaya Sentosa" onerror="this.style.display='none'">
+    <p class="code" style="margin:0">500</p>
+    <h1>Internal Server Error</h1>
+    <p>Something went wrong on our side. Please try again in a few minutes.</p>
+    <div class="actions">
+      <a class="btn primary" href="/">Back to Home</a>
+      <a class="btn ghost" href="/#contactUs">Contact Us</a>
+    </div>
+    <div class="foot">PT Multitama Jaya Sentosa &middot; Medan, Indonesia</div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+---
+# Dijalankan cPanel saat menekan "Deploy HEAD Commit" (cPanel -> Git Version Control).
+# Menyalin isi folder public_html/ dari repositori ke public_html di hosting.
+# Aman: TIDAK menghapus file apa pun di server (tanpa opsi hapus). .htaccess, app-config.php,
+# mail-config.php, dan unggahan produk tidak ada di repositori, jadi tidak tertimpa.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/mjsmed97/public_html/
+    - /bin/cp -R public_html/. $DEPLOYPATH

@@ -1,0 +1,32 @@
+# Rahasia - JANGAN PERNAH di-commit
+app-config.php
+mail-config.php
+.env
+*.env
+# .htaccess asli server (berisi pengaturan PHP/cPanel khusus). Yang disimpan: config-samples/*.sample
+.htaccess
+# File log dan diagnosa
+error_log
+*.log
+diag*.php
+# Unggahan dari dashboard (data, bukan kode)
+public_html/assets/uploads/*
+!public_html/assets/uploads/.gitkeep
+!public_html/assets/uploads/products/
+public_html/assets/uploads/products/*
+!public_html/assets/uploads/products/.gitkeep
+# Pustaka pihak ketiga (unduh sendiri, lihat docs/DEPLOY.md)
+public_html/phpmailer/
+# File sumber besar dan cadangan
+*.zip
+*.bak
+*.mp4
+*.psd
+# Sistem
+.DS_Store
+Thumbs.db
+
+.ftpquota
+.well-known/
+cgi-bin/
+MANIFEST.txt
